@@ -1,3 +1,5 @@
+using System.IO.Compression;
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,6 +7,8 @@ public class PlayerControl : MonoBehaviour
 {
     [Tooltip("Horizontal movement speed in units per second.")]
     public float moveSpeed = 5f;
+
+    [SerializeField] private Animator animator;
 
     private Rigidbody rb;
 
@@ -22,12 +26,18 @@ public class PlayerControl : MonoBehaviour
             if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed)
             {
                 horizontalInput -= 1f;
+                animator.SetBool("isRunning", true);
             }
+            else
+            {
+                animator.SetBool("isRunning", false);
+            }
+            
             if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed)
             {
                 horizontalInput += 1f;
+                animator.SetBool("isRunning", true);
             }
-        }
 
         if (Gamepad.current != null)
         {
@@ -47,4 +57,5 @@ public class PlayerControl : MonoBehaviour
             transform.position += displacement;
         }
     }
+}
 }

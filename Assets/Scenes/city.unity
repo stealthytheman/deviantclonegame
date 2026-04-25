@@ -1657,7 +1657,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 9
+  m_SortingOrder: 15
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1260826580375521934, guid: d674b318204ce18479d2d2d77327dae0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3693,7 +3693,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aafbb9c20b7f884fa857160a2b5c88b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControl
-  moveSpeed: 5
+  moveSpeed: 1.1
+  animator: {fileID: 2106654364}
 --- !u!4 &2106654361 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6409856667843946249, guid: ddf820d5731dda34686d982ae12f0f66, type: 3}
@@ -3764,7 +3765,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
+    oldSize: {x: 1.85, y: 3.09}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -3772,6 +3773,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!95 &2106654364
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106654358}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ee02ad4d9b3a1a147a316fd6588c0e1d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2123448688
 GameObject:
   m_ObjectHideFlags: 0
@@ -3884,6 +3907,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3031664319581567608, guid: ddf820d5731dda34686d982ae12f0f66, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2106654363}
+    - targetCorrespondingSourceObject: {fileID: 3031664319581567608, guid: ddf820d5731dda34686d982ae12f0f66, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2106654364}
   m_SourcePrefab: {fileID: 100100000, guid: ddf820d5731dda34686d982ae12f0f66, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
