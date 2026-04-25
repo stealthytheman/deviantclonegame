@@ -4,14 +4,14 @@
         "id": "start",
         "speaker": "5134",
         "portrait": "placeholder",
-        "text": "I wonder what's down there...",
+        "text": "I guess...",
         "next": "end"
       },
       {
         "id": "end",
         "speaker": "5134",
         "portrait": "placeholder",
-        "text": "Let me go check it out."
+        "text": "I should head to work."
       }
     ]
   }
