@@ -51,6 +51,7 @@ public class StaticDialogueManager : MonoBehaviour
     [Tooltip("Optional progression flag to mark done when dialogue completes.")]
     public string completionFlagId;
 
+    public GameObject VN_Text;
     public TextMeshProUGUI speakerText;
     public TextMeshProUGUI dialogueText;
     public Image portraitImage;
@@ -231,28 +232,7 @@ public class StaticDialogueManager : MonoBehaviour
 
     private void HideDialogueUI()
     {
-        if (speakerText != null)
-        {
-            speakerText.gameObject.SetActive(false);
-            if (speakerText.transform.parent != null)
-            {
-                speakerText.transform.parent.gameObject.SetActive(false);
-            }
-        }
-
-        if (dialogueText != null)
-        {
-            dialogueText.gameObject.SetActive(false);
-            if (dialogueText.transform.parent != null)
-            {
-                dialogueText.transform.parent.gameObject.SetActive(false);
-            }
-        }
-
-        if (portraitImage != null)
-        {
-            portraitImage.gameObject.SetActive(false);
-        }
+        VN_Text.SetActive(false);
     }
 
     void LoadPortrait(string portraitName)

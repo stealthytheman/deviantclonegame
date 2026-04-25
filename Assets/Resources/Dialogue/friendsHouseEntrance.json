@@ -1,0 +1,17 @@
+{
+    "dialogue": [
+      {
+        "id": "start",
+        "speaker": "5134",
+        "portrait": "placeholder",
+        "text": "friends hourse entrance dialogue",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "speaker": "5134",
+        "portrait": "placeholder",
+        "text": "ending dialogue"
+      }
+    ]
+  }
