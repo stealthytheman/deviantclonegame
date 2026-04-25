@@ -1,0 +1,53 @@
+{
+    "dialogue": [
+      {
+        "id": "start",
+        "speaker": "Priest",
+        "portrait": "placeholder",
+        "text": "Today in the commune is a beautiful day, my friends*.?",
+        "next": "line2"
+      },
+      {
+        "id": "line2",
+        "speaker": "Priest",
+        "portrait": "placeholder",
+        "text": "Go out there, do your duties. You all are the fuel that Our Sanctuary runs on.",
+        "next": "line3"
+      },
+      {
+        "id": "line3",
+        "speaker": "Priest",
+        "portrait": "placeholder",
+        "text": "We are one will.",
+        "next": "line4"
+      },
+      {
+        "id": "line4",
+        "speaker": "Crowd",
+        "portrait": "placeholder",
+        "text": "We are one will!",
+        "next": "line5"
+      },
+      {
+        "id": "line5",
+        "speaker": "Priest",
+        "portrait": "placeholder",
+        "text": "All praise to Lepremier!",
+        "next": "line6"
+      },
+      {
+        "id": "line5",
+        "speaker": "Crowd",
+        "portrait": "placeholder",
+        "text": "All praise to Lepremier!",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "speaker": "5134",
+        "portrait": "placeholder",
+        "text": "…"
+      }
+    ]
+  }
+  

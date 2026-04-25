@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 3eef896b977cd0043a8de4466ad10f59
+guid: bae917879b60bd84e87f98cbd3878ed5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1720672896869790813
-    second: colette 1r_0
+      213: 3813272000214786258
+    second: frontMain_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: colette 1r_0
+      name: frontMain_0
       rect:
         serializedVersion: 2
-        x: 410
-        y: 31
-        width: 1758
-        height: 2884
+        x: 0
+        y: 0
+        width: 5000
+        height: 720
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3ab0f67ed11fe18e0800000000000000
-      internalID: -1720672896869790813
+      spriteID: 2d0eebc3ea67be430800000000000000
+      internalID: 3813272000214786258
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      colette 1r_0: -1720672896869790813
+      frontMain_0: 3813272000214786258
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

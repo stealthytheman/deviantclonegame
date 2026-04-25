@@ -1,0 +1,25 @@
+{
+    "dialogue": [
+      {
+        "id": "start",
+        "speaker": "5134",
+        "portrait": "placeholder",
+        "text": "From here you can see the wall that Lepremier erected to keep us safe from raiders and the outside world.",
+        "next": "line2"
+      },
+      {
+        "id": "line2",
+        "speaker": "5134",
+        "portrait": "placeholder",
+        "text": "I’ve never seen the other side of it…",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "speaker": "5134",
+        "portrait": "placeholder",
+        "text": "Nobody except him has…"
+      }
+    ]
+  }
+  

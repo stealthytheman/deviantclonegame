@@ -1,0 +1,17 @@
+{
+    "dialogue": [
+      {
+        "id": "start",
+        "speaker": "5134",
+        "portrait": "placeholder",
+        "text": "It’s our factory. ",
+        "next": "end"
+      },
+      {
+        "id": "end",
+        "speaker": "5134",
+        "portrait": "placeholder",
+        "text": "I guess I can visit for a little before I go to   work…"
+      }
+    ]
+  }
