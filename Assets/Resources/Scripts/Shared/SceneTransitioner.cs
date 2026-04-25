@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -9,6 +10,9 @@ public class SceneTransitioner : MonoBehaviour
     [Tooltip("Optional reference to the room progression manager in this scene.")]
     public RoomProgressionManager roomProgressionManager;
 
+    [Tooltip("Optional FadeHandler used to fade out before scene transition.")]
+    public FadeHandler fadeHandler;
+
     private bool hasTransitioned = false;
 
     void Start()
@@ -16,6 +20,11 @@ public class SceneTransitioner : MonoBehaviour
         if (roomProgressionManager == null)
         {
             roomProgressionManager = FindAnyObjectByType<RoomProgressionManager>();
+        }
+
+        if (fadeHandler == null)
+        {
+            fadeHandler = FindAnyObjectByType<FadeHandler>();
         }
 
         if (string.IsNullOrWhiteSpace(nextSceneName))
@@ -34,7 +43,18 @@ public class SceneTransitioner : MonoBehaviour
         if (roomProgressionManager.IsRoomComplete)
         {
             hasTransitioned = true;
-            SceneManager.LoadScene(nextSceneName);
+            StartCoroutine(TransitionAfterFade());
         }
+    }
+
+    private IEnumerator TransitionAfterFade()
+    {
+        if (fadeHandler != null)
+        {
+            fadeHandler.StartFade();
+            yield return new WaitForSeconds(fadeHandler.fadeDuration);
+        }
+
+        SceneManager.LoadScene(nextSceneName);
     }
 }
