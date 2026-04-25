@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/church.unity
     guid: 64194fa965ac86e4d879dbb26b4b1b81
   - enabled: 1
-    path: Assets/Scenes/testing.unity
+    path: Assets/Scenes/city.unity
     guid: 0121f151de4c7764b998ce0dfbd72dbd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

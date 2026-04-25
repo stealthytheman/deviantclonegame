@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,6 +15,29 @@ public class SceneTransitioner : MonoBehaviour
     public FadeHandler fadeHandler;
 
     private bool hasTransitioned = false;
+    private static SceneTransitioner instance;
+
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
 
     void Start()
     {
@@ -27,10 +51,25 @@ public class SceneTransitioner : MonoBehaviour
             fadeHandler = FindAnyObjectByType<FadeHandler>();
         }
 
-        if (string.IsNullOrWhiteSpace(nextSceneName))
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        roomProgressionManager = FindAnyObjectByType<RoomProgressionManager>();
+        
+        SceneConfig config = FindAnyObjectByType<SceneConfig>();
+
+        if (config != null)
         {
-            Debug.LogWarning("SceneTransitioner has no next scene assigned.");
+            nextSceneName = config.nextSceneName;
         }
+
+        if (fadeHandler == null)
+        {
+            fadeHandler = FindAnyObjectByType<FadeHandler>();
+        }
+
+        hasTransitioned = false;
     }
 
     void Update()
@@ -51,10 +90,24 @@ public class SceneTransitioner : MonoBehaviour
     {
         if (fadeHandler != null)
         {
-            fadeHandler.StartFade();
+            fadeHandler.StartFadeOut();
             yield return new WaitForSeconds(fadeHandler.fadeDuration);
         }
 
-        SceneManager.LoadScene(nextSceneName);
+        AsyncOperation operation = SceneManager.LoadSceneAsync(nextSceneName);
+        while (!operation.isDone)
+        {
+            yield return null;
+        }
+
+        if (fadeHandler == null)
+        {
+            fadeHandler = FindAnyObjectByType<FadeHandler>();
+        }
+
+        if (fadeHandler != null)
+        {
+            fadeHandler.StartFadeIn();
+        }
     }
 }

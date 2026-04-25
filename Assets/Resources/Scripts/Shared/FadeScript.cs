@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using System;
 
 public class FadeHandler : MonoBehaviour
 {
@@ -14,10 +15,11 @@ public class FadeHandler : MonoBehaviour
             Color color = fadeImage.color;
             color.a = 0f;
             fadeImage.color = color;
+            fadeImage.raycastTarget = false;
         }
     }
 
-    public void StartFade()
+    public void StartFadeOut()
     {
         if (fadeImage != null)
         {
@@ -26,7 +28,16 @@ public class FadeHandler : MonoBehaviour
         }
     }
 
-    private IEnumerator Fade(float startAlpha, float endAlpha)
+    public void StartFadeIn()
+    {
+        if (fadeImage != null)
+        {
+            fadeImage.raycastTarget = true;
+            StartCoroutine(Fade(1f, 0f, () => fadeImage.raycastTarget = false));
+        }
+    }
+
+    private IEnumerator Fade(float startAlpha, float endAlpha, Action onComplete = null)
     {
         float t = 0f;
         Color color = fadeImage.color;
@@ -42,6 +53,6 @@ public class FadeHandler : MonoBehaviour
 
         color.a = endAlpha;
         fadeImage.color = color;
-        fadeImage.raycastTarget = endAlpha > 0.5f;
+        onComplete?.Invoke();
     }
 }
