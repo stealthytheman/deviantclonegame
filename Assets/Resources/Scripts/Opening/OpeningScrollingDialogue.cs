@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using System.IO;
 using TMPro;
 using System;
@@ -17,27 +18,24 @@ public class OpeningScrollingDialogue : MonoBehaviour
     [Tooltip("Resource name or filename in Resources/Dialogue.")]
     public string dialogueFileName;
 
-    [Tooltip("Text component used to display dialogue.")]
+    [Tooltip("Text component used to display the scrolling dialogue.")]
     public TextMeshProUGUI dialogueText;
 
-    [Tooltip("Typing speed in seconds per character.")]
-    public float textScrollSpeed = 0.08f;
+    [Tooltip("Viewport used for clipping the scrolling content.")]
+    public RectTransform viewport;
 
-    [Tooltip("Delay after each line before advancing.")]
-    public float autoAdvanceDelay = 1.0f;
+    [Tooltip("Scrolling speed in units per second.")]
+    public float scrollSpeed = 50f;
 
     [Tooltip("Optional progression flag to mark done when dialogue finishes.")]
     public string completionFlagId;
 
     private RoomProgressionManager roomProgressionManager;
     private List<string> dialogueLines = new List<string>();
-    private int currentLineIndex = -1;
-
-    private Coroutine typingCoroutine;
-    private bool isTyping = false;
-    private bool skipTyping = false;
-
-    private bool dialogueActive = false;
+    private RectTransform dialogueRect;
+    private RectTransform viewportRect;
+    private bool scrollingActive = false;
+    private float endY = 0f;
 
     public event Action<string> DialogueComplete;
 
@@ -65,7 +63,18 @@ public class OpeningScrollingDialogue : MonoBehaviour
 
     void Update()
     {
-        // No click-to-advance behavior for opening scrolling dialogue.
+        if (!scrollingActive || dialogueRect == null)
+        {
+            return;
+        }
+
+        float newY = dialogueRect.anchoredPosition.y + scrollSpeed * Time.deltaTime;
+        dialogueRect.anchoredPosition = new Vector2(dialogueRect.anchoredPosition.x, newY);
+
+        if (newY >= endY)
+        {
+            CompleteDialogue();
+        }
     }
 
     public void LoadDialogue(string filename)
@@ -84,74 +93,50 @@ public class OpeningScrollingDialogue : MonoBehaviour
 
     public void StartDialogue()
     {
+        if (dialogueText == null)
+        {
+            Debug.LogError("OpeningScrollingDialogue requires a TextMeshProUGUI to display lines.");
+            return;
+        }
+
         if (dialogueLines == null || dialogueLines.Count == 0)
         {
             Debug.LogWarning("OpeningScrollingDialogue has no lines to display.");
             return;
         }
 
-        currentLineIndex = 0;
-        dialogueActive = true;
-        StartTypingCurrentLine();
-    }
-
-    private void StartTypingCurrentLine()
-    {
-        if (typingCoroutine != null)
+        for (int i = 0; i < dialogueLines.Count; i++)
         {
-            StopCoroutine(typingCoroutine);
-        }
-
-        typingCoroutine = StartCoroutine(TypeLine(dialogueLines[currentLineIndex]));
-    }
-
-    IEnumerator TypeLine(string line)
-    {
-        isTyping = true;
-        skipTyping = false;
-
-        if (dialogueText != null)
-        {
-            dialogueText.text = string.Empty;
-        }
-
-        foreach (char c in line)
-        {
-            if (skipTyping)
+            if (string.IsNullOrEmpty(dialogueLines[i]))
             {
-                if (dialogueText != null)
-                {
-                    dialogueText.text = line;
-                }
-                break;
+                dialogueLines[i] = "\u00A0";
             }
-
-            if (dialogueText != null)
-            {
-                dialogueText.text += c;
-            }
-
-            yield return new WaitForSeconds(textScrollSpeed);
         }
 
-        isTyping = false;
+        dialogueText.text = string.Join("\n\n", dialogueLines);
+        dialogueRect = dialogueText.rectTransform;
+        viewportRect = viewport != null ? viewport : dialogueRect.parent as RectTransform;
 
-        if (currentLineIndex + 1 < dialogueLines.Count)
-        {
-            yield return new WaitForSeconds(autoAdvanceDelay);
-            currentLineIndex++;
-            StartTypingCurrentLine();
-        }
-        else
-        {
-            yield return new WaitForSeconds(autoAdvanceDelay);
-            CompleteDialogue();
-        }
+        dialogueRect.anchorMin = dialogueRect.anchorMax = new Vector2(0.5f, 0f);
+        dialogueRect.pivot = new Vector2(0.5f, 0f);
+
+        Canvas.ForceUpdateCanvases();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(dialogueRect);
+        dialogueText.ForceMeshUpdate();
+
+        float contentHeight = Mathf.Max(dialogueText.textBounds.size.y, dialogueRect.rect.height);
+        float viewHeight = viewportRect != null ? viewportRect.rect.height : Screen.height;
+
+        float startY = 0f;
+        endY = viewHeight + contentHeight;
+
+        dialogueRect.anchoredPosition = new Vector2(0f, startY);
+        scrollingActive = true;
     }
 
     private void CompleteDialogue()
     {
-        dialogueActive = false;
+        scrollingActive = false;
 
         if (roomProgressionManager != null && !string.IsNullOrWhiteSpace(completionFlagId))
         {

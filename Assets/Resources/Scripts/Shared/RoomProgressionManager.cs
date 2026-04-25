@@ -41,6 +41,11 @@ public class RoomProgressionManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        DebugPrintFlags();
+    }
+
     public bool IsFlagDone(string flagId)
     {
         if (string.IsNullOrWhiteSpace(flagId))
@@ -49,6 +54,18 @@ public class RoomProgressionManager : MonoBehaviour
         }
 
         return flags.TryGetValue(flagId, out bool done) && done;
+    }
+
+    public void DebugPrintFlags()
+    {
+        if (flags.Count == 0)
+        {
+            Debug.Log("RoomProgressionManager: no flags registered.");
+            return;
+        }
+
+        var flagStates = flags.Select(kvp => $"{kvp.Key}: {(kvp.Value ? "done" : "pending")}");
+        Debug.Log($"RoomProgressionManager flags ({flags.Count}): {string.Join(", ", flagStates)}");
     }
 
     public void RegisterFlag(string flagId)
