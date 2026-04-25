@@ -21,6 +21,7 @@ public class FadeHandler : MonoBehaviour
     {
         if (fadeImage != null)
         {
+            fadeImage.raycastTarget = true;
             StartCoroutine(Fade(0f, 1f));
         }
     }
@@ -41,5 +42,6 @@ public class FadeHandler : MonoBehaviour
 
         color.a = endAlpha;
         fadeImage.color = color;
+        fadeImage.raycastTarget = endAlpha > 0.5f;
     }
 }
