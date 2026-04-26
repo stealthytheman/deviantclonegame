@@ -45,11 +45,12 @@ public class DialogueManager : MonoBehaviour
     public TextMeshProUGUI speakerText;
     public TextMeshProUGUI dialogueText;
     public Image portraitImage;
+    public AudioClip typeSound;
 
     private Dictionary<string, DialogueEntry> dialogueMap;
     private DialogueEntry currentEntry;
     private string currentDialogueRootId;
-
+    public AudioSource audioSource;
     private Coroutine typingCoroutine;
     private bool isTyping = false;
     private bool skipTyping = false;
@@ -60,7 +61,10 @@ public class DialogueManager : MonoBehaviour
 
     void Start()
     {
-        
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
     }
 
     void Update()
@@ -146,6 +150,12 @@ public class DialogueManager : MonoBehaviour
             }
 
             dialogueText.text += c;
+
+            if (audioSource != null && typeSound != null && c != ' ')
+            {
+                audioSource.PlayOneShot(typeSound);
+            }
+
             yield return new WaitForSeconds(0.08f); // typing speed
         }
 
@@ -234,4 +244,3 @@ public class DialogueManager : MonoBehaviour
         portraitImage.color = color;
     }
 }
-

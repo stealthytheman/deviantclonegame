@@ -31,8 +31,8 @@ public class RoomProgressionManager : MonoBehaviour
     [SerializeField]
     private UnityEvent onRoomComplete;
 
-    private static readonly Dictionary<string, bool> globalFlags = new Dictionary<string, bool>();
-    private readonly HashSet<string> localFlags = new HashSet<string>();
+    private static readonly Dictionary<string, bool> globalFlags = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> localFlags = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
     private void Awake()
     {

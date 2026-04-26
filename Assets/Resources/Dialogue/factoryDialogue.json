@@ -38,21 +38,21 @@
       {
         "id": "line6",
         "speaker": "5134",
-        "portrait": "transparent",
+        "portrait": "buge cry",
         "text": "This is where they send the ones that don’t work as well as they did anymore.",
         "next": "line7"
       },
       {
         "id": "line7",
         "speaker": "5134",
-        "portrait": "transparent",
+        "portrait": "buge cry",
         "text": "Clones deteriorate… some faster than others…",
         "next": "end"
       },
       {
         "id": "end",
         "speaker": "5134",
-        "portrait": "transparent",
+        "portrait": "buge cry",
         "text": "We’ll all die eventually."
       }
     ]

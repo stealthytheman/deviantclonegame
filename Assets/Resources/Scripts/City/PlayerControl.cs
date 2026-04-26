@@ -45,12 +45,12 @@ public class PlayerControl : MonoBehaviour
                 horizontalInput += 1f;
                 animator.SetBool("isRunning", true);
             }
+        }
 
         if (Gamepad.current != null)
         {
             horizontalInput += Gamepad.current.leftStick.x.ReadValue();
         }
-
         horizontalInput = Mathf.Clamp(horizontalInput, -1f, 1f);
 
         Vector3 displacement = new Vector3(horizontalInput, 0f, 0f) * moveSpeed * Time.deltaTime;
@@ -64,5 +64,4 @@ public class PlayerControl : MonoBehaviour
             transform.position += displacement;
         }
     }
-}
 }

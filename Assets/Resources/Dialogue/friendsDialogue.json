@@ -60,6 +60,8 @@
       "id": "line9",
       "speaker": "5134",
       "portrait": "transparent",
+      "deactivateObject": "textBoxNormal",
+      "activateObject": "textBoxAngry",
       "text": "See, 3648, that’s the problem!",
       "next": "line10"
     },
@@ -67,6 +69,8 @@
       "id": "line10",
       "speaker": "5134",
       "portrait": "transparent",
+      "deactivateObject": "textBoxAngry",
+      "activateObject": "textBoxNormal",
       "text": "Everyday things here get worse. Clones seem to be deteriorating earlier and earlier, now.",
       "next": "line11"
     },
@@ -74,6 +78,8 @@
       "id": "line11",
       "speaker": "5134",
       "portrait": "transparent",
+      "deactivateObject": "textBoxNormal",
+      "activateObject": "textBoxAngry",
       "text": "The king doesn’t even know what’s going on under his own nose, and even the plants are dying!",
       "next": "line12"
     },
@@ -88,6 +94,8 @@
       "id": "line13",
       "speaker": "5134",
       "portrait": "transparent",
+      "deactivateObject": "textBoxAngry",
+      "activateObject": "textBoxNormal",
       "text": "My life is limited- I don’t want to spend it in a place like this.",
       "next": "line14"
     },
@@ -116,6 +124,8 @@
       "id": "line17",
       "speaker": "5134",
       "portrait": "transparent",
+      "deactivateObject": "textBoxNormal",
+      "activateObject": "textBoxAngry",
       "text": "Does anyone know for sure? It’s been hundreds of years! Has anyone actually SEEN the outside?",
       "next": "line18"
     },
@@ -123,6 +133,8 @@
       "id": "line18",
       "speaker": "3648",
       "portrait": "transparent",
+      "deactivateObject": "textBoxAngry",
+      "activateObject": "textBoxNormal",
       "text": "Well no, but trust me, I’ve studied...",
       "next": "line19"
     },
@@ -130,6 +142,8 @@
       "id": "line19",
       "speaker": "5134",
       "portrait": "transparent",
+      "deactivateObject": "textBoxNormal",
+      "activateObject": "textBoxAngry",
       "text": "You’ve STUDIED, but you haven’t EXPERIENCED. The king is the one who led you to all the knowledge you have today.",
       "next": "line20"
     },
@@ -165,6 +179,8 @@
       "id": "line24",
       "speaker": "3648",
       "portrait": "transparent",
+      "deactivateObject": "textBoxAngry",
+      "activateObject": "textBoxNormal",
       "text": "…",
       "next": "line25"
     },
@@ -179,6 +195,8 @@
       "id": "line26",
       "speaker": "5134",
       "portrait": "transparent",
+      "deactivateObject": "textBoxNormal",
+      "activateObject": "textBoxAngry",
       "text": "And you’re NOT different? 3648, you of all people should know what I’m talking about.",
       "next": "line27"
     },
@@ -193,6 +211,8 @@
       "id": "line28",
       "speaker": "3648",
       "portrait": "transparent",
+      "deactivateObject": "textBoxAngry",
+      "activateObject": "textBoxNormal",
       "text": "That’s…",
       "next": "line29"
     },
