@@ -108,7 +108,7 @@
       {
         "id": "line15",
         "speaker": "Lepremier",
-        "portrait": "transparent",
+        "portrait": "keeng angy",
         "text": "Are you suggesting that it is my fault?",
         "next": "line16"
       },
@@ -124,7 +124,7 @@
       {
         "id": "line17",
         "speaker": "Lepremier",
-        "portrait": "transparent",
+        "portrait": "keeng angy",
         "text": "Have you deviated? Or perhaps broken down? Maybe I should transfer you to the factories.",
         "next": "line18"
       },
@@ -151,13 +151,21 @@
       {
         "id": "line20",
         "speaker": "Lepremier",
-        "portrait": "buge3",
+        "movePortrait": true,
+        "portraitPosition": { "x": 0, "y": 120 },
+        "scalePortrait": true,
+        "portraitScale": { "x": 0.3, "y": 0.3 },
+        "portrait": "keeng smug",
         "text": "See to it that it is done.",
         "next": "line21"
       },
       {
         "id": "line21",
         "speaker": "5134",
+        "movePortrait": true,
+        "portraitPosition": { "x": 346.6, "y": -190.6 },
+        "scalePortrait": true,
+        "portraitScale": { "x": 0.9, "y": 0.9 },
         "portrait": "buge3",
         "text": "...",
         "next": "line22"

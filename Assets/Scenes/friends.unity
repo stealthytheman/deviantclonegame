@@ -471,7 +471,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 748a8c3900abe06458588e72f6bad3f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransitioner
-  nextSceneName: templatescene
+  nextSceneName: simon says cloning game
   roomProgressionManager: {fileID: 1510146201}
   fadeHandler: {fileID: 411364668}
 --- !u!4 &416964146

@@ -3,7 +3,7 @@
       {
         "id": "start",
         "speaker": "5134",
-        "portrait": "buge happy",
+        "portrait": "buge normal",
         "text": "From here you can see the wall that Lepremier erected to keep us safe from raiders and the outside world.",
         "next": "line2"
       },
@@ -17,7 +17,7 @@
       {
         "id": "end",
         "speaker": "5134",
-        "portrait": "buge cry",
+        "portrait": "buge normal",
         "text": "Nobody except him has…"
       }
     ]

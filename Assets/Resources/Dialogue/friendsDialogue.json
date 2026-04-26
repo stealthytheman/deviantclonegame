@@ -3,63 +3,63 @@
     {
       "id": "start",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "5134? What’s happenin?",
       "next": "line2"
     },
     {
       "id": "line2",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge sad",
       "text": "3648… I can’t live here anymore.",
       "next": "line3"
     },
     {
       "id": "line3",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "You’re not breaking down, are you?",
       "next": "line4"
     },
     {
       "id": "line4",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge normal",
       "text": "No… well, at least I think not… but…",
       "next": "line5"
     },
     {
       "id": "line5",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "You’re fine then.",
       "next": "line6"
     },
     {
       "id": "line6",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge normal",
       "text": "No, you don’t understand. Life in Our Sanctuary… I just can’t do it anymore…",
       "next": "line7"
     },
     {
       "id": "line7",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "text": "There’s something wrong in these walls.",
       "next": "line8"
     },
     {
       "id": "line8",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "It seems perfectly normal to me.",
       "next": "line9"
     },
     {
       "id": "line9",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "deactivateObject": "textBoxNormal",
       "activateObject": "textBoxAngry",
       "text": "See, 3648, that’s the problem!",
@@ -68,7 +68,7 @@
     {
       "id": "line10",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "deactivateObject": "textBoxAngry",
       "activateObject": "textBoxNormal",
       "text": "Everyday things here get worse. Clones seem to be deteriorating earlier and earlier, now.",
@@ -77,7 +77,7 @@
     {
       "id": "line11",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "deactivateObject": "textBoxNormal",
       "activateObject": "textBoxAngry",
       "text": "The king doesn’t even know what’s going on under his own nose, and even the plants are dying!",
@@ -86,14 +86,14 @@
     {
       "id": "line12",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "text": "The priest says we’re self-sustainable- but I don’t see it that way. We’re breaking down.",
       "next": "line13"
     },
     {
       "id": "line13",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge normal",
       "deactivateObject": "textBoxAngry",
       "activateObject": "textBoxNormal",
       "text": "My life is limited- I don’t want to spend it in a place like this.",
@@ -102,28 +102,28 @@
     {
       "id": "line14",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "Well, where else is there to go?",
       "next": "line15"
     },
     {
       "id": "line15",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge normal",
       "text": "The other side of the wall.",
       "next": "line16"
     },
     {
       "id": "line16",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "5134, are you crazy? The walls protect us. It’s certain death out there. You cannot leave.",
       "next": "line17"
     },
     {
       "id": "line17",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "deactivateObject": "textBoxNormal",
       "activateObject": "textBoxAngry",
       "text": "Does anyone know for sure? It’s been hundreds of years! Has anyone actually SEEN the outside?",
@@ -132,7 +132,7 @@
     {
       "id": "line18",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "deactivateObject": "textBoxAngry",
       "activateObject": "textBoxNormal",
       "text": "Well no, but trust me, I’ve studied...",
@@ -141,7 +141,7 @@
     {
       "id": "line19",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "deactivateObject": "textBoxNormal",
       "activateObject": "textBoxAngry",
       "text": "You’ve STUDIED, but you haven’t EXPERIENCED. The king is the one who led you to all the knowledge you have today.",
@@ -150,35 +150,35 @@
     {
       "id": "line20",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "text": "HE gave you this job, HE decided that this was for the good of the kingdom.",
       "next": "line21"
     },
     {
       "id": "line21",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "text": "HE is the one keeping us trapped here. He’ll do whatever it takes to conserve the power he has over others.",
       "next": "line22"
     },
     {
       "id": "line22",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "And if you’re wrong? What if there’s nothing out there?",
       "next": "line23"
     },
     {
       "id": "line23",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "text": "I’m dying here anyways. I’d rather die trying to discover the truth.",
       "next": "line24"
     },
     {
       "id": "line24",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "deactivateObject": "textBoxAngry",
       "activateObject": "textBoxNormal",
       "text": "…",
@@ -187,14 +187,14 @@
     {
       "id": "line25",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "You’re very different, 5134, I could report you for this behavior.",
       "next": "line26"
     },
     {
       "id": "line26",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "deactivateObject": "textBoxNormal",
       "activateObject": "textBoxAngry",
       "text": "And you’re NOT different? 3648, you of all people should know what I’m talking about.",
@@ -203,14 +203,14 @@
     {
       "id": "line27",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "text": "Your mind is breaking down too. Soon enough, they’ll send you to slave away in the factories until your body collapses from exhaustion.",
       "next": "line28"
     },
     {
       "id": "line28",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend glitch",
       "deactivateObject": "textBoxAngry",
       "activateObject": "textBoxNormal",
       "text": "That’s…",
@@ -219,49 +219,49 @@
     {
       "id": "line29",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge angy",
       "text": "Report me if you want, but I know that the original 3648 would’ve never reported me.",
       "next": "line30"
     },
     {
       "id": "line30",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "…",
       "next": "line31"
     },
     {
       "id": "line31",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "Do you mean that?",
       "next": "line32"
     },
     {
       "id": "line32",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend normal",
       "text": "…would he really have… been different?",
       "next": "line33"
     },
     {
       "id": "line33",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend glitch",
       "text": "Am I… different?",
       "next": "line34"
     },
     {
       "id": "line34",
       "speaker": "5134",
-      "portrait": "transparent",
+      "portrait": "buge normal",
       "text": "Goodbye, 3648. I enjoyed the time we had together.",
       "next": "end"
     },
     {
       "id": "end",
       "speaker": "3648",
-      "portrait": "transparent",
+      "portrait": "friend glitch",
       "text": "…Goodbye, 5134."
     }
   ]
