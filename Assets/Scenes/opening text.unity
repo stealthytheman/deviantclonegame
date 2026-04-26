@@ -614,7 +614,7 @@ MonoBehaviour:
   dialogueFileName: openingText.json
   dialogueText: {fileID: 318754924}
   viewport: {fileID: 0}
-  scrollSpeed: 22
+  scrollSpeed: 35
   completionFlagId: textComplete1
 --- !u!1 &1090142254
 GameObject:

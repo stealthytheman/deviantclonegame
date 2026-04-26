@@ -4,7 +4,7 @@
         "id": "start",
         "speaker": "Priest",
         "portrait": "transparent",
-        "text": "Today in the commune is a beautiful day, my friends*.?",
+        "text": "Today in the commune is a beautiful day, my friends.",
         "next": "line2"
       },
       {
