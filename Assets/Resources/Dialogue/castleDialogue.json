@@ -4,8 +4,11 @@
         "id": "start",
         "speaker": "5134",
         "portrait": "bugeInitial",
+        "movePortrait": true,
+        "portraitPosition": { "x": 346.5, "y": -237.2 },
         "text": "These roses look more dead than I remember…",
-        "next": "line3"
+        "next": "line3",
+        "activateObject": "textBoxNormal"
       },
       {
         "id": "line3",
@@ -31,6 +34,8 @@
       {
         "id": "line6",
         "speaker": "...",
+        "movePortrait": true,
+        "portraitPosition": { "x": 319.2, "y": -208.9 },
         "portrait": "buge1",
         "text": "...",
         "next": "line7"
@@ -38,6 +43,8 @@
       {
         "id": "line7",
         "speaker": "...",
+        "movePortrait": true,
+        "portraitPosition": { "x": 286.2, "y": -208.9 },
         "portrait": "buge2",
         "text": "...",
         "next": "line8",
@@ -46,6 +53,8 @@
       {
         "id": "line8",
         "speaker": "5134",
+        "movePortrait": true,
+        "portraitPosition": { "x": 346.6, "y": -190.6 },
         "portrait": "buge3",
         "text": "Oh! Your majesty, good afternoon.",
         "next": "line9"
@@ -104,7 +113,9 @@
         "speaker": "5134",
         "portrait": "buge3",
         "text": "No of course not sir! But…",
-        "next": "line17"
+        "next": "line17",
+        "deactivateObject": "textBoxNormal",
+        "activateObject": "textBoxAngry"
       },
       {
         "id": "line17",
@@ -125,7 +136,9 @@
         "speaker": "5134",
         "portrait": "buge3",
         "text": "I mean.. please don’t, your majesty. I promise I’ll fix these plants as soon as possible.",
-        "next": "line20"
+        "next": "line20",
+        "deactivateObject": "textBoxAngry",
+        "activateObject": "textBoxNormal"
       },
       {
         "id": "line20",

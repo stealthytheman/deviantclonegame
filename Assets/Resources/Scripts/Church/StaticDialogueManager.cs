@@ -17,14 +17,15 @@ public class StaticDialogueManager : MonoBehaviour
         public string portrait;
         public string text;
         public string next;
-        public string activateObject;
 
-        // NEW: portrait control
+        public string activateObject;
+        public string deactivateObject;
+
         public bool movePortrait;
         public Vector2 portraitPosition;
 
         public bool scalePortrait;
-        public Vector2 portraitScale = Vector2.one;
+        public Vector2 portraitScale;
     }
 
     [System.Serializable]
@@ -140,12 +141,21 @@ public class StaticDialogueManager : MonoBehaviour
         dialogueActive = true;
         currentEntry = dialogueMap[id];
 
-        // Activate objects
+        // ACTIVATE OBJECT
         if (!string.IsNullOrEmpty(currentEntry.activateObject))
         {
             if (sceneObjects.TryGetValue(currentEntry.activateObject, out GameObject obj))
             {
                 StartCoroutine(FadeInObject(obj));
+            }
+        }
+
+        // DEACTIVATE OBJECT
+        if (!string.IsNullOrEmpty(currentEntry.deactivateObject))
+        {
+            if (sceneObjects.TryGetValue(currentEntry.deactivateObject, out GameObject obj))
+            {
+                StartCoroutine(FadeOutObject(obj));
             }
         }
 
@@ -162,13 +172,13 @@ public class StaticDialogueManager : MonoBehaviour
 
         LoadPortrait(currentEntry.portrait);
 
-        // MOVE portrait
+        // MOVE PORTRAIT
         if (currentEntry.movePortrait)
         {
             StartCoroutine(MovePortrait(currentEntry.portraitPosition));
         }
 
-        // SCALE portrait
+        // SCALE PORTRAIT
         if (currentEntry.scalePortrait && portraitImage != null)
         {
             portraitImage.rectTransform.localScale = new Vector3(
@@ -253,7 +263,6 @@ public class StaticDialogueManager : MonoBehaviour
         }
 
         Sprite sprite = Resources.Load<Sprite>("Portraits/" + portraitName);
-
         StartCoroutine(FadePortrait(sprite));
     }
 
@@ -264,33 +273,31 @@ public class StaticDialogueManager : MonoBehaviour
 
     IEnumerator FadePortrait(Sprite newSprite, float fadeDuration = 0.5f)
     {
-        if (portraitImage == null) yield break;
+        float t = 0f;
+        Color c = portraitImage.color;
 
-        float elapsed = 0f;
-        Color color = portraitImage.color;
-
-        while (elapsed < fadeDuration)
+        while (t < fadeDuration)
         {
-            elapsed += Time.deltaTime;
-            color.a = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
-            portraitImage.color = color;
+            t += Time.deltaTime;
+            c.a = Mathf.Lerp(1f, 0f, t / fadeDuration);
+            portraitImage.color = c;
             yield return null;
         }
 
         portraitImage.sprite = newSprite;
         portraitImage.SetNativeSize();
 
-        elapsed = 0f;
-        while (elapsed < fadeDuration)
+        t = 0f;
+        while (t < fadeDuration)
         {
-            elapsed += Time.deltaTime;
-            color.a = Mathf.Lerp(0f, 1f, elapsed / fadeDuration);
-            portraitImage.color = color;
+            t += Time.deltaTime;
+            c.a = Mathf.Lerp(0f, 1f, t / fadeDuration);
+            portraitImage.color = c;
             yield return null;
         }
 
-        color.a = 1f;
-        portraitImage.color = color;
+        c.a = 1f;
+        portraitImage.color = c;
     }
 
     IEnumerator FadeInObject(GameObject obj, float duration = 0.5f)
@@ -298,8 +305,7 @@ public class StaticDialogueManager : MonoBehaviour
         obj.SetActive(true);
 
         CanvasGroup cg = obj.GetComponent<CanvasGroup>();
-        if (cg == null)
-            cg = obj.AddComponent<CanvasGroup>();
+        if (cg == null) cg = obj.AddComponent<CanvasGroup>();
 
         float t = 0f;
         cg.alpha = 0f;
@@ -312,6 +318,27 @@ public class StaticDialogueManager : MonoBehaviour
         }
 
         cg.alpha = 1f;
+    }
+
+    IEnumerator FadeOutObject(GameObject obj, float duration = 0.5f)
+    {
+        if (obj == null) yield break;
+
+        CanvasGroup cg = obj.GetComponent<CanvasGroup>();
+        if (cg == null) cg = obj.AddComponent<CanvasGroup>();
+
+        float t = 0f;
+        cg.alpha = 1f;
+
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            cg.alpha = Mathf.Lerp(1f, 0f, t / duration);
+            yield return null;
+        }
+
+        cg.alpha = 0f;
+        obj.SetActive(false);
     }
 
     IEnumerator MovePortrait(Vector2 target, float duration = 0.3f)
