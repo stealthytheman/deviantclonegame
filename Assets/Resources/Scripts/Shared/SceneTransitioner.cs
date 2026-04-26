@@ -66,6 +66,12 @@ public class SceneTransitioner : MonoBehaviour
         {
             nextSceneName = config.nextSceneName;
         }
+        else
+        {
+            // Clear the next scene name so we don't accidentally transition 
+            // based on a name left over from a previous scene.
+            nextSceneName = null;
+        }
 
         if (fadeHandler == null)
         {

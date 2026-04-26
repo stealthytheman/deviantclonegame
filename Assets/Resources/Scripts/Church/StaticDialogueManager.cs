@@ -88,8 +88,20 @@ public class StaticDialogueManager : MonoBehaviour
         if (!string.IsNullOrWhiteSpace(dialogueFileName))
         {
             LoadDialogue(dialogueFileName);
+
             if (!string.IsNullOrWhiteSpace(startDialogueId))
             {
+                // Only auto-play the start dialogue if the completion flag isn't already set.
+                // This prevents the intro from re-playing every time you return to the scene.
+                if (roomProgressionManager != null && !string.IsNullOrWhiteSpace(completionFlagId))
+                {
+                    if (roomProgressionManager.IsFlagDone(completionFlagId))
+                    {
+                        HideDialogueUI();
+                        return;
+                    }
+                }
+
                 StartDialogue(startDialogueId);
             }
         }
@@ -130,7 +142,14 @@ public class StaticDialogueManager : MonoBehaviour
 
     public void ShowDialogue(string id)
     {
-        if (!dialogueMap.ContainsKey(id)) return;
+        // Ensure dialogueMap is initialized. If LoadDialogue wasn't called or failed, 
+        // returning here prevents a NullReferenceException.
+        if (dialogueMap == null || !dialogueMap.ContainsKey(id)) return;
+
+        if (VN_Text != null)
+        {
+            VN_Text.SetActive(true);
+        }
 
         bool isStartingNewDialogue = !dialogueActive || string.IsNullOrWhiteSpace(currentDialogueRootId);
         if (isStartingNewDialogue)
