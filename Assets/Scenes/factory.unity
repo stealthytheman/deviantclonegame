@@ -1454,7 +1454,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82bcbc2c81515e64ea0d6e39083c5057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StaticDialogueManager
-  dialogueFileName: castleDialogue.json
+  dialogueFileName: factoryDialogue.json
   startDialogueId: start
   completionFlagId: textCompleted
   VN_Text: {fileID: 320526315}

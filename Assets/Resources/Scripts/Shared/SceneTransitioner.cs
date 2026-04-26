@@ -14,18 +14,21 @@ public class SceneTransitioner : MonoBehaviour
     [Tooltip("Optional FadeHandler used to fade out before scene transition.")]
     public FadeHandler fadeHandler;
 
+    public static Vector3? SavedPlayerPosition;
+    public static string SavedMainSceneName;
+
     private bool hasTransitioned = false;
-    private static SceneTransitioner instance;
+    public static SceneTransitioner Instance { get; private set; }
 
     private void Awake()
     {
-        if (instance != null && instance != this)
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
-        instance = this;
+        Instance = this;
         DontDestroyOnLoad(gameObject);
     }
 
@@ -84,6 +87,31 @@ public class SceneTransitioner : MonoBehaviour
             hasTransitioned = true;
             StartCoroutine(TransitionAfterFade());
         }
+    }
+
+    public void SaveAndTransition(string targetScene)
+    {
+        if (hasTransitioned) return;
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            SavedPlayerPosition = player.transform.position;
+            SavedMainSceneName = SceneManager.GetActiveScene().name;
+        }
+
+        nextSceneName = targetScene;
+        hasTransitioned = true;
+        StartCoroutine(TransitionAfterFade());
+    }
+
+    public void ReturnToMainScene()
+    {
+        if (hasTransitioned || string.IsNullOrEmpty(SavedMainSceneName)) return;
+
+        nextSceneName = SavedMainSceneName;
+        hasTransitioned = true;
+        StartCoroutine(TransitionAfterFade());
     }
 
     private IEnumerator TransitionAfterFade()

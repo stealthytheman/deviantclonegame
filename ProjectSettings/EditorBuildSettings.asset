@@ -17,5 +17,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/city.unity
     guid: 0121f151de4c7764b998ce0dfbd72dbd
+  - enabled: 1
+    path: Assets/Scenes/factory.unity
+    guid: 11536c99502c4e24f8642442350deafc
+  - enabled: 1
+    path: Assets/Scenes/friends.unity
+    guid: 5464af45770bf0a4a89f13272ab7d36d
+  - enabled: 1
+    path: Assets/Scenes/castle.unity
+    guid: 596b00edf31243848b56d3b17851e400
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

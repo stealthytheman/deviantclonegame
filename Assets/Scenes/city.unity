@@ -168,9 +168,10 @@ MonoBehaviour:
   description: A path, where does it lead?
   normalObject: {fileID: 885343860}
   highlightObject: {fileID: 1862207311}
-  dialogueManager: {fileID: 1819382053}
+  dialogueManager: {fileID: 0}
   roomProgressionManager: {fileID: 576568592}
   progressionFlagId: castleStart
+  requiredFlagId: 
   dialogueId: start
   jsonFilePath: castleEntranceDialogue.json
 --- !u!1 &118163060
@@ -553,9 +554,10 @@ MonoBehaviour:
   description: A factory entrance.
   normalObject: {fileID: 1198630673}
   highlightObject: {fileID: 2032642948}
-  dialogueManager: {fileID: 1819382053}
+  dialogueManager: {fileID: 0}
   roomProgressionManager: {fileID: 576568592}
   progressionFlagId: factoryStart
+  requiredFlagId: 
   dialogueId: start
   jsonFilePath: factoryEntranceDialogue.json
 --- !u!1 &308245428
@@ -856,7 +858,22 @@ MonoBehaviour:
   - factoryStart
   - castleStart
   - friendsHouseStart
-  flagProgressionEvents: []
+  flagProgressionEvents:
+  - flagId: factoryStart
+    onFlagDone:
+      m_PersistentCalls:
+        m_Calls: []
+    transitionToScene: factory
+  - flagId: castleStart
+    onFlagDone:
+      m_PersistentCalls:
+        m_Calls: []
+    transitionToScene: castle
+  - flagId: friendsHouseStart
+    onFlagDone:
+      m_PersistentCalls:
+        m_Calls: []
+    transitionToScene: friends
   onRoomComplete:
     m_PersistentCalls:
       m_Calls: []
@@ -2845,9 +2862,10 @@ MonoBehaviour:
   description: What could this be?
   normalObject: {fileID: 1151360774}
   highlightObject: {fileID: 995958869}
-  dialogueManager: {fileID: 1819382053}
+  dialogueManager: {fileID: 0}
   roomProgressionManager: {fileID: 576568592}
   progressionFlagId: openingFinish
+  requiredFlagId: 
   dialogueId: start
   jsonFilePath: openingDialogue.json
 --- !u!1 &1792831014
@@ -3159,9 +3177,10 @@ MonoBehaviour:
   description: Should I knock?
   normalObject: {fileID: 1347760000}
   highlightObject: {fileID: 2032501140}
-  dialogueManager: {fileID: 1819382053}
+  dialogueManager: {fileID: 0}
   roomProgressionManager: {fileID: 576568592}
   progressionFlagId: friendsHouseStart
+  requiredFlagId: 
   dialogueId: start
   jsonFilePath: friendsHouseEntrance.json
 --- !u!1 &1843787482

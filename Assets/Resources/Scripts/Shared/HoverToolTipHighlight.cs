@@ -9,9 +9,11 @@ public class HoverToolTipHighlight : MonoBehaviour, IPointerEnterHandler, IPoint
     public GameObject normalObject;
     public GameObject highlightObject;
 
-    public DialogueManager dialogueManager;
+    public StaticDialogueManager dialogueManager;
     public RoomProgressionManager roomProgressionManager;
     public string progressionFlagId;
+    [Tooltip("The flag that must be completed before this object can be clicked.")]
+    public string requiredFlagId;
     public string dialogueId;
     public string jsonFilePath;
 
@@ -22,7 +24,7 @@ public class HoverToolTipHighlight : MonoBehaviour, IPointerEnterHandler, IPoint
 
         if (dialogueManager == null)
         {
-            dialogueManager = FindAnyObjectByType<DialogueManager>();
+            dialogueManager = FindAnyObjectByType<StaticDialogueManager>();
         }
 
         if (roomProgressionManager == null)
@@ -38,7 +40,17 @@ public class HoverToolTipHighlight : MonoBehaviour, IPointerEnterHandler, IPoint
 
     private bool IsInteractionAllowed()
     {
-        return string.IsNullOrWhiteSpace(progressionFlagId) || roomProgressionManager == null || !roomProgressionManager.IsFlagDone(progressionFlagId);
+        if (roomProgressionManager == null) return true;
+
+        // 1. If this interaction is already done, don't allow it again.
+        if (!string.IsNullOrWhiteSpace(progressionFlagId) && roomProgressionManager.IsFlagDone(progressionFlagId))
+            return false;
+
+        // 2. If there is a requirement, check if that requirement is met.
+        if (!string.IsNullOrWhiteSpace(requiredFlagId) && !roomProgressionManager.IsFlagDone(requiredFlagId))
+            return false;
+
+        return true;
     }
 
     public void OnPointerEnter(PointerEventData eventData)

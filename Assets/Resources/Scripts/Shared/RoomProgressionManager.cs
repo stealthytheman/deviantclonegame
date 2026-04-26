@@ -12,6 +12,9 @@ public class FlagProgressionEvent
 
     [Tooltip("The event to invoke when the flag is marked done.")]
     public UnityEvent onFlagDone;
+
+    [Tooltip("Optional: Name of the scene to transition to when this flag is marked done.")]
+    public string transitionToScene;
 }
 
 public class RoomProgressionManager : MonoBehaviour
@@ -28,15 +31,16 @@ public class RoomProgressionManager : MonoBehaviour
     [SerializeField]
     private UnityEvent onRoomComplete;
 
-    private readonly Dictionary<string, bool> flags = new Dictionary<string, bool>();
+    private static readonly Dictionary<string, bool> globalFlags = new Dictionary<string, bool>();
+    private readonly HashSet<string> localFlags = new HashSet<string>();
 
     private void Awake()
     {
         foreach (string flag in defaultProgressionFlags)
         {
-            if (!string.IsNullOrWhiteSpace(flag) && !flags.ContainsKey(flag))
+            if (!string.IsNullOrWhiteSpace(flag))
             {
-                flags[flag] = false;
+                RegisterFlag(flag);
             }
         }
     }
@@ -53,19 +57,19 @@ public class RoomProgressionManager : MonoBehaviour
             return false;
         }
 
-        return flags.TryGetValue(flagId, out bool done) && done;
+        return globalFlags.TryGetValue(flagId, out bool done) && done;
     }
 
     public void DebugPrintFlags()
     {
-        if (flags.Count == 0)
+        if (localFlags.Count == 0)
         {
             Debug.Log("RoomProgressionManager: no flags registered.");
             return;
         }
 
-        var flagStates = flags.Select(kvp => $"{kvp.Key}: {(kvp.Value ? "done" : "pending")}");
-        Debug.Log($"RoomProgressionManager flags ({flags.Count}): {string.Join(", ", flagStates)}");
+        var flagStates = localFlags.Select(f => $"{f}: {(IsFlagDone(f) ? "done" : "pending")}");
+        Debug.Log($"RoomProgressionManager local flags ({localFlags.Count}): {string.Join(", ", flagStates)}");
     }
 
     public void RegisterFlag(string flagId)
@@ -75,9 +79,10 @@ public class RoomProgressionManager : MonoBehaviour
             return;
         }
 
-        if (!flags.ContainsKey(flagId))
+        localFlags.Add(flagId);
+        if (!globalFlags.ContainsKey(flagId))
         {
-            flags[flagId] = false;
+            globalFlags[flagId] = false;
         }
     }
 
@@ -88,18 +93,18 @@ public class RoomProgressionManager : MonoBehaviour
             return;
         }
 
-        if (!flags.ContainsKey(flagId))
+        if (!globalFlags.ContainsKey(flagId))
         {
-            flags[flagId] = false;
+            globalFlags[flagId] = false;
         }
 
-        if (flags.TryGetValue(flagId, out bool alreadyDone) && alreadyDone)
+        if (globalFlags.TryGetValue(flagId, out bool alreadyDone) && alreadyDone)
         {
             return;
         }
 
-        flags[flagId] = true;
-        Debug.Log($"Progression flag '{flagId}' marked done. ({CompletedFlagCount}/{TotalFlagCount})");
+        globalFlags[flagId] = true;
+        Debug.Log($"Progression flag '{flagId}' marked done globally. ({CompletedFlagCount}/{TotalFlagCount} in this room)");
 
         TriggerFlagProgressionEvent(flagId);
         EvaluateRoomProgress();
@@ -117,13 +122,18 @@ public class RoomProgressionManager : MonoBehaviour
             if (string.Equals(flagEvent.flagId, flagId, StringComparison.OrdinalIgnoreCase))
             {
                 flagEvent.onFlagDone?.Invoke();
+
+                if (!string.IsNullOrWhiteSpace(flagEvent.transitionToScene))
+                {
+                    SceneTransitioner.Instance.SaveAndTransition(flagEvent.transitionToScene);
+                }
             }
         }
     }
 
-    public int CompletedFlagCount => flags.Count(kvp => kvp.Value);
-    public int TotalFlagCount => flags.Count;
-    public bool IsRoomComplete => flags.Count > 0 && flags.All(kvp => kvp.Value);
+    public int CompletedFlagCount => localFlags.Count(f => IsFlagDone(f));
+    public int TotalFlagCount => localFlags.Count;
+    public bool IsRoomComplete => localFlags.Count > 0 && localFlags.All(f => IsFlagDone(f));
 
     private void EvaluateRoomProgress()
     {
