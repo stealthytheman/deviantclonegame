@@ -133,6 +133,8 @@
         "speaker": "5134",
         "portrait": "buge angy",
         "text": "No!",
+        "scalePortrait": true,
+        "portraitScale": { "x": 0.9, "y": 0.9 },
         "next": "line19"
       },
       {
@@ -140,8 +142,6 @@
         "speaker": "5134",
         "movePortrait": true,
         "portraitPosition": { "x": 346.6, "y": -190.6 },
-        "scalePortrait": true,
-        "portraitScale": { "x": 0.9, "y": 0.9 },
         "portrait": "buge3",
         "text": "I mean.. please don’t, your majesty. I promise I’ll fix these plants as soon as possible.",
         "next": "line20",

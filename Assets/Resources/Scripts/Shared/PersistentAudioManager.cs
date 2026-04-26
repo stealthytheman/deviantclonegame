@@ -16,11 +16,18 @@ public class PersistentAudioManager : MonoBehaviour
 
     private void Awake()
     {
-        // Singleton pattern to ensure only one manager exists
         if (Instance != null && Instance != this)
         {
-            Destroy(gameObject);
-            return;
+            // If the old instance isn't allowed in this scene, replace it with this one
+            if (!Instance.IsScenePersistent(SceneManager.GetActiveScene().name))
+            {
+                Destroy(Instance.gameObject);
+            }
+            else
+            {
+                Destroy(gameObject);
+                return;
+            }
         }
 
         Instance = this;
@@ -38,6 +45,14 @@ public class PersistentAudioManager : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -50,6 +65,9 @@ public class PersistentAudioManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        // Only the active singleton instance should evaluate scene persistence
+        if (Instance != this) return;
+
         // Check if the current scene is in the allowed list
         if (!IsScenePersistent(scene.name))
         {
@@ -62,7 +80,7 @@ public class PersistentAudioManager : MonoBehaviour
         }
     }
 
-    private bool IsScenePersistent(string sceneName)
+    public bool IsScenePersistent(string sceneName)
     {
         if (persistentScenes == null || persistentScenes.Count == 0) return false;
 
