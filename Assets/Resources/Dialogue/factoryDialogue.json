@@ -2,14 +2,14 @@
     "dialogue": [
       {
         "id": "start",
-        "speaker": "N",
+        "speaker": "Narrator",
         "portrait": "transparent",
         "text": "It’s dead silent apart from the factory noises.",
         "next": "line2"
       },
       {
         "id": "line2",
-        "speaker": "N",
+        "speaker": "Narrator",
         "portrait": "transparent",
         "text": "You take a look at the schedule posted.",
         "next": "line3"
@@ -17,21 +17,23 @@
       {
         "id": "line3",
         "speaker": "*Sign*",
-        "portrait": "transparent",
-        "text": "Welcome to the factory. Work is from 5:00 to 23:00. Eating break is from 1:00 to 1:10.",
+        "scalePortrait": true,
+        "portraitScale": { "x": 1, "y": 1 },
+        "portrait": "sign",
+        "text": "Welcome to the factory. Work is from 5:00 to 23:00. Eating break is from 13:00 to 13:10.",
         "next": "line4"
       },
       {
         "id": "line4",
         "speaker": "*Sign*",
-        "portrait": "transparent",
+        "portrait": "sign",
         "text": "We are one will.",
         "next": "line5"
       },
       {
         "id": "line5",
         "speaker": "*Sign*",
-        "portrait": "transparent",
+        "portrait": "sign",
         "text": "Glory to Lepremier.",
         "next": "line6"
       },

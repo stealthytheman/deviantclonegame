@@ -2,30 +2,16 @@
     "dialogue": [
       {
         "id": "start",
-        "speaker": "colette 1r",
-        "portrait": "colette 1r",
-        "text": "Who, are you? Where Am I?",
-        "next": "line2"
-      },
-      {
-        "id": "line2",
-        "speaker": "colette",
-        "portrait": "colette 1r",
-        "text": "you're competing in a hackathon. and im going to take you down with my mid ass scratch game.",
-        "next": "line3"
-      },
-      {
-        "id": "line3",
-        "speaker": "Pop Cat",
-        "portrait": "colette 1r",
-        "text": "hah, scratch? pathetic!! let me cook.",
+        "speaker": "5134",
+        "portrait": "transparent",
+        "text": "That’s the door leading outside.",
         "next": "end"
       },
       {
         "id": "end",
-        "speaker": "Narrator",
-        "portrait": "colette 1r",
-        "text": "crowd cheering... (who won?)"
+        "speaker": "5134",
+        "portrait": "bushBugeTransparent",
+        "text": "I found a disguise to sneak past the guards."
       }
     ]
   }

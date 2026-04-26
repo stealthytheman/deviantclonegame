@@ -22,6 +22,7 @@ public class GemPatternGame : MonoBehaviour
 
     [Header("UI & Progression")]
     public TextMeshProUGUI scoreText;
+    public GameObject startText;
     public string completionFlagId;
 
     private List<int> pattern = new List<int>();
@@ -43,6 +44,22 @@ public class GemPatternGame : MonoBehaviour
 
         UpdateScoreUI();
         playerState = new int[playerSlots.Length];
+
+        if (scoreText != null)
+            scoreText.gameObject.SetActive(false);
+
+        if (startText != null)
+            startText.SetActive(true);
+    }
+
+    public void OnStartClicked()
+    {
+        if (startText != null)
+            startText.SetActive(false);
+
+        if (scoreText != null)
+            scoreText.gameObject.SetActive(true);
+
         StartRound();
     }
 
