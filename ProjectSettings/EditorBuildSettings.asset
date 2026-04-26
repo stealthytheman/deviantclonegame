@@ -26,5 +26,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/castle.unity
     guid: 596b00edf31243848b56d3b17851e400
+  - enabled: 1
+    path: Assets/Scenes/beforeEscape.unity
+    guid: 0a2e1d96958742646a1246e49b632143
+  - enabled: 1
+    path: Assets/Scenes/final.unity
+    guid: bdb1b796f7c2702468328ca23ad230a8
+  - enabled: 1
+    path: Assets/Scenes/simon says cloning game.unity
+    guid: 07f0884a3fe46274398f87d77fe1f215
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

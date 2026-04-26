@@ -471,7 +471,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 748a8c3900abe06458588e72f6bad3f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneTransitioner
-  nextSceneName: simon says cloning game
+  nextSceneName: beforeEscape
   roomProgressionManager: {fileID: 1510146201}
   fadeHandler: {fileID: 411364668}
 --- !u!4 &416964146
@@ -518,7 +518,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 751b942b0ca20134683faa1a0435ed1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneConfig
-  nextSceneName: templatescene
+  nextSceneName: beforeEscape
 --- !u!4 &514919137
 Transform:
   m_ObjectHideFlags: 0
@@ -1528,7 +1528,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1873659401
 RectTransform:
   m_ObjectHideFlags: 0

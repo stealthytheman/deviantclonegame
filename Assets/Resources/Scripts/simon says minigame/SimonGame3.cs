@@ -20,6 +20,9 @@ public class SharedCloneSimon : MonoBehaviour
     [Header("UI Reference")]
     public TextMeshProUGUI scoreText;
 
+    [Header("Progression")]
+    public string completionFlagId;
+
     private List<int> masterSequence = new List<int>();
 
     private int currentRound = 1;
@@ -29,9 +32,16 @@ public class SharedCloneSimon : MonoBehaviour
     private bool acceptingInput = false;
 
     private int activeGroups;
+    private RoomProgressionManager roomProgressionManager;
 
     void Start()
     {
+        roomProgressionManager = FindAnyObjectByType<RoomProgressionManager>();
+        if (roomProgressionManager != null && !string.IsNullOrWhiteSpace(completionFlagId))
+        {
+            roomProgressionManager.RegisterFlag(completionFlagId);
+        }
+
         UpdateScoreUI();
         StartRound(1);
     }
@@ -117,10 +127,10 @@ public class SharedCloneSimon : MonoBehaviour
 
                 if (currentRound >= 3)
                 {
-                    Debug.Log("Minigame Complete - Returning to City");
-                    if (SceneTransitioner.Instance != null)
+                    Debug.Log($"Minigame Complete - Marking Flag: {completionFlagId}");
+                    if (roomProgressionManager != null && !string.IsNullOrWhiteSpace(completionFlagId))
                     {
-                        SceneTransitioner.Instance.ReturnToMainScene();
+                        roomProgressionManager.MarkFlagDone(completionFlagId);
                     }
                     return;
                 }
