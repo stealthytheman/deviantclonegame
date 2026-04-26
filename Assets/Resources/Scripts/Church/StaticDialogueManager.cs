@@ -50,6 +50,8 @@ public class StaticDialogueManager : MonoBehaviour
     public TextMeshProUGUI dialogueText;
     public Image portraitImage;
 
+    public AudioClip typeSound;
+
     public List<NamedObject> objectsToControl;
 
     private Dictionary<string, GameObject> sceneObjects = new Dictionary<string, GameObject>();
@@ -59,6 +61,7 @@ public class StaticDialogueManager : MonoBehaviour
     private DialogueEntry currentEntry;
     private string currentDialogueRootId;
 
+    public AudioSource audioSource;
     private Coroutine typingCoroutine;
     private bool isTyping = false;
     private bool skipTyping = false;
@@ -69,6 +72,11 @@ public class StaticDialogueManager : MonoBehaviour
 
     void Start()
     {
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
+
         foreach (var entry in objectsToControl)
         {
             if (!sceneObjects.ContainsKey(entry.id))
@@ -88,8 +96,20 @@ public class StaticDialogueManager : MonoBehaviour
         if (!string.IsNullOrWhiteSpace(dialogueFileName))
         {
             LoadDialogue(dialogueFileName);
+
             if (!string.IsNullOrWhiteSpace(startDialogueId))
             {
+                // Only auto-play the start dialogue if the completion flag isn't already set.
+                // This prevents the intro from re-playing every time you return to the scene.
+                if (roomProgressionManager != null && !string.IsNullOrWhiteSpace(completionFlagId))
+                {
+                    if (roomProgressionManager.IsFlagDone(completionFlagId))
+                    {
+                        HideDialogueUI();
+                        return;
+                    }
+                }
+
                 StartDialogue(startDialogueId);
             }
         }
@@ -130,7 +150,14 @@ public class StaticDialogueManager : MonoBehaviour
 
     public void ShowDialogue(string id)
     {
-        if (!dialogueMap.ContainsKey(id)) return;
+        // Ensure dialogueMap is initialized. If LoadDialogue wasn't called or failed, 
+        // returning here prevents a NullReferenceException.
+        if (dialogueMap == null || !dialogueMap.ContainsKey(id)) return;
+
+        if (VN_Text != null)
+        {
+            VN_Text.SetActive(true);
+        }
 
         bool isStartingNewDialogue = !dialogueActive || string.IsNullOrWhiteSpace(currentDialogueRootId);
         if (isStartingNewDialogue)
@@ -211,6 +238,12 @@ public class StaticDialogueManager : MonoBehaviour
             }
 
             dialogueText.text += c;
+
+            if (audioSource != null && typeSound != null && c != ' ')
+            {
+                audioSource.PlayOneShot(typeSound);
+            }
+
             yield return new WaitForSeconds(0.08f);
         }
 
@@ -235,15 +268,18 @@ public class StaticDialogueManager : MonoBehaviour
         dialogueActive = false;
         HideDialogueUI();
 
-        if (roomProgressionManager != null && !string.IsNullOrWhiteSpace(completionFlagId))
-        {
-            roomProgressionManager.MarkFlagDone(completionFlagId);
-        }
-
         string completedId = !string.IsNullOrWhiteSpace(currentDialogueRootId) 
             ? currentDialogueRootId 
             : (currentEntry != null ? currentEntry.id : string.Empty);
 
+        // Only mark the manager's completion flag if the dialogue that finished was the scene intro
+        if (roomProgressionManager != null && !string.IsNullOrWhiteSpace(completionFlagId))
+        {
+            if (string.Equals(completedId, startDialogueId, StringComparison.OrdinalIgnoreCase))
+                roomProgressionManager.MarkFlagDone(completionFlagId);
+        }
+
+        currentDialogueRootId = null; // Clear to prevent ID leakage
         DialogueComplete?.Invoke(completedId);
     }
 

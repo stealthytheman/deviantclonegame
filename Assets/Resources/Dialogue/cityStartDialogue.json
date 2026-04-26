@@ -3,28 +3,28 @@
       {
         "id": "start",
         "speaker": "5134",
-        "portrait": "placeholder",
+        "portrait": "buge angy",
         "text": "The daily sermon was longer than usual…",
         "next": "line2"
       },
       {
         "id": "line2",
         "speaker": "5134",
-        "portrait": "placeholder",
+        "portrait": "buge happy",
         "text": "Man.. they’re always the same…",
         "next": "line3"
       },
       {
         "id": "line3",
         "speaker": "5134",
-        "portrait": "placeholder",
+        "portrait": "buge cry",
         "text": "I’m so tired…",
         "next": "end"
       },
       {
         "id": "end",
         "speaker": "5134",
-        "portrait": "placeholder",
+        "portrait": "buge cry",
         "text": "I should go to work."
       }
     ]

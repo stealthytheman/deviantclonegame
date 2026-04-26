@@ -83,35 +83,39 @@
       {
         "id": "line12",
         "speaker": "5134",
-        "portrait": "buge3",
+        "movePortrait": true,
+        "portraitPosition": { "x": 0, "y": 120 },
+        "scalePortrait": true,
+        "portraitScale": { "x": 0.3, "y": 0.3 },
+        "portrait": "buge happy",
         "text": "…I’ve been making my regular reports…",
         "next": "line13"
       },
       {
         "id": "line13",
         "speaker": "5134",
-        "portrait": "buge3",
+        "portrait": "buge happy",
         "text": " I’ve been told that you have spent a lot of time in your room recently…",
         "next": "line14"
       },
       {
         "id": "line14",
         "speaker": "5134",
-        "portrait": "buge3",
+        "portrait": "buge angy",
         "text": "Maybe that is why the information has failed to reach you?",
         "next": "line15"
       },
       {
         "id": "line15",
         "speaker": "Lepremier",
-        "portrait": "buge3",
+        "portrait": "transparent",
         "text": "Are you suggesting that it is my fault?",
         "next": "line16"
       },
       {
         "id": "line16",
         "speaker": "5134",
-        "portrait": "buge3",
+        "portrait": "buge happy",
         "text": "No of course not sir! But…",
         "next": "line17",
         "deactivateObject": "textBoxNormal",
@@ -120,20 +124,24 @@
       {
         "id": "line17",
         "speaker": "Lepremier",
-        "portrait": "buge3",
+        "portrait": "transparent",
         "text": "Have you deviated? Or perhaps broken down? Maybe I should transfer you to the factories.",
         "next": "line18"
       },
       {
         "id": "line18",
         "speaker": "5134",
-        "portrait": "buge3",
+        "portrait": "buge angy",
         "text": "No!",
         "next": "line19"
       },
       {
         "id": "line19",
         "speaker": "5134",
+        "movePortrait": true,
+        "portraitPosition": { "x": 346.6, "y": -190.6 },
+        "scalePortrait": true,
+        "portraitScale": { "x": 0.9, "y": 0.9 },
         "portrait": "buge3",
         "text": "I mean.. please don’t, your majesty. I promise I’ll fix these plants as soon as possible.",
         "next": "line20",
@@ -163,7 +171,7 @@
         "next": "end",
         "activateObject": "buge",
         "scalePortrait": true,
-        "portraitScale": { "x": 0.4, "y": 0.4 }
+        "portraitScale": { "x": 0.3, "y": 0.3 }
       },
       {
         "id": "end",

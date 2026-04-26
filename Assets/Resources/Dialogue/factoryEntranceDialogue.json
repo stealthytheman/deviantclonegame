@@ -3,14 +3,14 @@
       {
         "id": "start",
         "speaker": "5134",
-        "portrait": "placeholder",
+        "portrait": "buge happy",
         "text": "It’s our factory. ",
         "next": "end"
       },
       {
         "id": "end",
         "speaker": "5134",
-        "portrait": "placeholder",
+        "portrait": "buge happy",
         "text": "I guess I can visit for a little before I go to   work…"
       }
     ]

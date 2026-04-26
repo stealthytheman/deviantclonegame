@@ -3,14 +3,14 @@
       {
         "id": "start",
         "speaker": "5134",
-        "portrait": "placeholder",
+        "portrait": "buge happy",
         "text": "3648, are you there?",
         "next": "end"
       },
       {
         "id": "end",
         "speaker": "3648",
-        "portrait": "transparent",
+        "portrait": "Friend normal",
         "text": "Door’s unlocked. Come in."
       }
     ]

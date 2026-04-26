@@ -15,6 +15,13 @@ public class PlayerControl : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+
+        // If we are returning to the city from a sub-scene, restore the position
+        if (SceneTransitioner.SavedPlayerPosition.HasValue && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == SceneTransitioner.SavedMainSceneName)
+        {
+            transform.position = SceneTransitioner.SavedPlayerPosition.Value;
+            // We don't clear it here so multiple transitions can keep track, or clear it if preferred.
+        }
     }
 
     void Update()
@@ -38,12 +45,12 @@ public class PlayerControl : MonoBehaviour
                 horizontalInput += 1f;
                 animator.SetBool("isRunning", true);
             }
+        }
 
         if (Gamepad.current != null)
         {
             horizontalInput += Gamepad.current.leftStick.x.ReadValue();
         }
-
         horizontalInput = Mathf.Clamp(horizontalInput, -1f, 1f);
 
         Vector3 displacement = new Vector3(horizontalInput, 0f, 0f) * moveSpeed * Time.deltaTime;
@@ -57,5 +64,4 @@ public class PlayerControl : MonoBehaviour
             transform.position += displacement;
         }
     }
-}
 }
