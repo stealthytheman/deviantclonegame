@@ -6,7 +6,7 @@ public class SmoothCamera : MonoBehaviour
 {
     [SerializeField] private Vector3 offset; // Offset from the player
     [SerializeField] private float dampening; // Smooth transition speed
-    [SerializeField] private Transform target; // The target (player)
+    [SerializeField] private Transform target;
 
     private Vector3 vel = Vector3.zero;
     private Camera mainCamera;
@@ -15,14 +15,13 @@ public class SmoothCamera : MonoBehaviour
     {
         mainCamera = Camera.main;
 
-        // Ensure reasonable near/far clipping planes
         if (mainCamera != null)
         {
             mainCamera.nearClipPlane = 0.1f;
             mainCamera.farClipPlane = 2000f;
         }
 
-        AssignPlayerAsTarget(); // Dynamically assign the player as the target
+        AssignPlayerAsTarget();
     }
 
     private void FixedUpdate()
@@ -33,7 +32,7 @@ public class SmoothCamera : MonoBehaviour
             if (target == null) return; // Exit if the target is still not assigned
         }
 
-        // Smoothly follow the target (player)
+        // Smoothly follow
         Vector3 targetPosition = target.position + offset;
         targetPosition.z = -10f; // Ensure Z stays at -10
         transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref vel, dampening);

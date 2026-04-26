@@ -88,7 +88,7 @@ public class HoverToolTipHighlight : MonoBehaviour, IPointerEnterHandler, IPoint
         {
             if (!string.IsNullOrWhiteSpace(progressionFlagId) && roomProgressionManager != null)
             {
-                dialogueManager.DialogueComplete -= OnDialogueComplete; // Clean up old subscription
+                dialogueManager.DialogueComplete -= OnDialogueComplete; 
                 dialogueManager.DialogueComplete += OnDialogueComplete;
             }
 

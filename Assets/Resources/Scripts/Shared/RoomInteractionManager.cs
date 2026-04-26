@@ -37,7 +37,7 @@ public class RoomInteractionManager : MonoBehaviour
 
     private void AdvanceRoom()
     {
-        //advance room here
+        //advance room here *might not use*
     }
 
     private System.Collections.IEnumerator FadeAndFlash(GameObject obj)
