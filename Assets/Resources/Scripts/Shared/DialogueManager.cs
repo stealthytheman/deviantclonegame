@@ -123,7 +123,7 @@ public class DialogueManager : MonoBehaviour
         dialogueActive = true;
 
         currentEntry = dialogueMap[id];
-        speakerText.transform.parent.gameObject.SetActive(true); // show the text
+        speakerText.transform.parent.gameObject.SetActive(true);
         speakerText.text = currentEntry.speaker;
         LoadPortrait(currentEntry.portrait);
 
@@ -156,7 +156,7 @@ public class DialogueManager : MonoBehaviour
                 audioSource.PlayOneShot(typeSound);
             }
 
-            yield return new WaitForSeconds(0.08f); // typing speed
+            yield return new WaitForSeconds(0.08f);
         }
 
         isTyping = false;
@@ -177,7 +177,7 @@ public class DialogueManager : MonoBehaviour
     private void CompleteDialogue()
     {
         dialogueActive = false;
-        speakerText.transform.parent.gameObject.SetActive(false); // hide the text
+        speakerText.transform.parent.gameObject.SetActive(false);
         string completedId = !string.IsNullOrWhiteSpace(currentDialogueRootId) ? currentDialogueRootId : (currentEntry != null ? currentEntry.id : string.Empty);
         DialogueComplete?.Invoke(completedId);
     }
@@ -226,10 +226,8 @@ public class DialogueManager : MonoBehaviour
             yield return null;
         }
 
-        // switch sprite
         portraitImage.sprite = newSprite;
 
-        // fade in
         elapsed = 0f;
         while (elapsed < fadeDuration)
         {

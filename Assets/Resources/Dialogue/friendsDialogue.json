@@ -4,7 +4,7 @@
       "id": "start",
       "speaker": "3648",
       "portrait": "friend normal",
-      "text": "5134? What’s happenin?",
+      "text": "5134? What’s happening?",
       "next": "line2"
     },
     {
@@ -53,7 +53,7 @@
       "id": "line8",
       "speaker": "3648",
       "portrait": "friend normal",
-      "text": "It seems perfectly normal to me.",
+      "text": " It seems perfectly- it seems- perfectly normal to me.",
       "next": "line9"
     },
     {
@@ -103,7 +103,7 @@
       "id": "line14",
       "speaker": "3648",
       "portrait": "friend normal",
-      "text": "Well, where else is there to go?",
+      "text": "Well, where else is there- else is- is there to go?",
       "next": "line15"
     },
     {
@@ -135,7 +135,7 @@
       "portrait": "friend normal",
       "deactivateObject": "textBoxAngry",
       "activateObject": "textBoxNormal",
-      "text": "Well no, but trust me, I’ve studied...",
+      "text": "Well no, but trust- but trust me, I’ve studied-",
       "next": "line19"
     },
     {
@@ -165,7 +165,7 @@
       "id": "line22",
       "speaker": "3648",
       "portrait": "friend normal",
-      "text": "And if you’re wrong? What if there’s nothing out there?",
+      "text": "And if you’re wrong? What if there really is noth- there’s nothing out there?",
       "next": "line23"
     },
     {

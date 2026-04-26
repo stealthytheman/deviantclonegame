@@ -7,7 +7,7 @@ public class FinalAudioSequence : MonoBehaviour
     [Header("Audio")]
     public AudioSource audioSource;
     public AudioClip[] audioClips;
-    public float[] pausesBetweenClips; // same size or one less than clips
+    public float[] pausesBetweenClips;
 
     [Tooltip("Specific delay after the final clip/pause ends before the video starts.")]
     public float delayBeforeVideo = 0.5f;

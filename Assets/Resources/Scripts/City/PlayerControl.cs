@@ -25,11 +25,9 @@ public class PlayerControl : MonoBehaviour
         if (walkingAudioSource == null)
             walkingAudioSource = GetComponent<AudioSource>();
 
-        // If we are returning to the city from a sub-scene, restore the position
         if (SceneTransitioner.SavedPlayerPosition.HasValue && UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == SceneTransitioner.SavedMainSceneName)
         {
             transform.position = SceneTransitioner.SavedPlayerPosition.Value;
-            // We don't clear it here so multiple transitions can keep track, or clear it if preferred.
         }
     }
 
