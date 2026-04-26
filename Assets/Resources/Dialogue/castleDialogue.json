@@ -3,120 +3,160 @@
       {
         "id": "start",
         "speaker": "5134",
-        "portrait": "placeholder",
+        "portrait": "bugeInitial",
         "text": "These roses look more dead than I remember…",
-        "next": "line2"
-      },
-      {
-        "id": "line2",
-        "speaker": "5134",
-        "portrait": "placeholder",
-        "text": "I guess some sort of virus got to them…",
         "next": "line3"
       },
       {
         "id": "line3",
         "speaker": "5134",
-        "portrait": "placeholder",
-        "text": "The lack of genetic diversity must not be doing them any favors…",
+        "portrait": "bugeInitial",
+        "text": "I guess some sort of virus got to them…",
         "next": "line4"
       },
       {
         "id": "line4",
-        "speaker": "...",
-        "portrait": "placeholder",
-        "text": "*door opens",
+        "speaker": "5134",
+        "portrait": "bugeInitial",
+        "text": "The lack of genetic diversity must not be doing them any favors…",
         "next": "line5"
       },
       {
         "id": "line5",
-        "speaker": "5134",
-        "portrait": "placeholder",
-        "text": "Oh! Your majesty, good afternoon.",
+        "speaker": "...",
+        "portrait": "bugeInitial",
+        "text": "*door opens",
         "next": "line6"
       },
       {
         "id": "line6",
-        "speaker": "Lepremier",
-        "portrait": "placeholder",
-        "text": "The garden is in quite a state today.",
+        "speaker": "...",
+        "portrait": "buge1",
+        "text": "...",
         "next": "line7"
       },
       {
         "id": "line7",
-        "speaker": "5134",
-        "portrait": "placeholder",
-        "text": "…I’m sorry, your majesty- there is a virus. I’m having trouble figuring out how to combat it-",
-        "next": "line8"
+        "speaker": "...",
+        "portrait": "buge2",
+        "text": "...",
+        "next": "line8",
+        "activateObject": "lepremier"
       },
       {
         "id": "line8",
-        "speaker": "Lepremier",
-        "portrait": "placeholder",
-        "text": "I do not recall any such mention of this virus. Why would that be?",
+        "speaker": "5134",
+        "portrait": "buge3",
+        "text": "Oh! Your majesty, good afternoon.",
         "next": "line9"
       },
       {
         "id": "line9",
-        "speaker": "5134",
-        "portrait": "placeholder",
-        "text": "…I’ve been making my regular reports…",
+        "speaker": "Lepremier",
+        "portrait": "buge3",
+        "text": "The garden is in quite a state today.",
         "next": "line10"
       },
       {
         "id": "line10",
         "speaker": "5134",
-        "portrait": "placeholder",
-        "text": " I’ve been told that you have spent a lot of time in your room recently…",
+        "portrait": "buge3",
+        "text": "…I’m sorry, your majesty- there is a virus. I’m having trouble figuring out how to combat it-",
         "next": "line11"
       },
       {
         "id": "line11",
-        "speaker": "5134",
-        "portrait": "placeholder",
-        "text": "Maybe that is why the information has failed to reach you?",
+        "speaker": "Lepremier",
+        "portrait": "buge3",
+        "text": "I do not recall any such mention of this virus. Why would that be?",
         "next": "line12"
       },
       {
         "id": "line12",
-        "speaker": "Lepremier",
-        "portrait": "placeholder",
-        "text": "Are you suggesting that it is my fault?",
+        "speaker": "5134",
+        "portrait": "buge3",
+        "text": "…I’ve been making my regular reports…",
         "next": "line13"
       },
       {
         "id": "line13",
         "speaker": "5134",
-        "portrait": "placeholder",
-        "text": "No of course not sir! But…",
+        "portrait": "buge3",
+        "text": " I’ve been told that you have spent a lot of time in your room recently…",
         "next": "line14"
       },
       {
         "id": "line14",
-        "speaker": "Lepremier",
-        "portrait": "placeholder",
-        "text": "Have you deviated? Or perhaps broken down? Maybe I should transfer you to the factories.",
+        "speaker": "5134",
+        "portrait": "buge3",
+        "text": "Maybe that is why the information has failed to reach you?",
         "next": "line15"
       },
       {
         "id": "line15",
-        "speaker": "5134",
-        "portrait": "placeholder",
-        "text": "No!",
+        "speaker": "Lepremier",
+        "portrait": "buge3",
+        "text": "Are you suggesting that it is my fault?",
         "next": "line16"
       },
       {
         "id": "line16",
         "speaker": "5134",
-        "portrait": "placeholder",
+        "portrait": "buge3",
+        "text": "No of course not sir! But…",
+        "next": "line17"
+      },
+      {
+        "id": "line17",
+        "speaker": "Lepremier",
+        "portrait": "buge3",
+        "text": "Have you deviated? Or perhaps broken down? Maybe I should transfer you to the factories.",
+        "next": "line18"
+      },
+      {
+        "id": "line18",
+        "speaker": "5134",
+        "portrait": "buge3",
+        "text": "No!",
+        "next": "line19"
+      },
+      {
+        "id": "line19",
+        "speaker": "5134",
+        "portrait": "buge3",
         "text": "I mean.. please don’t, your majesty. I promise I’ll fix these plants as soon as possible.",
-        "next": "end"
+        "next": "line20"
+      },
+      {
+        "id": "line20",
+        "speaker": "Lepremier",
+        "portrait": "buge3",
+        "text": "See to it that it is done.",
+        "next": "line21"
+      },
+      {
+        "id": "line21",
+        "speaker": "5134",
+        "portrait": "buge3",
+        "text": "...",
+        "next": "line22"
+      },{
+        "id": "line22",
+        "movePortrait": true,
+        "portraitPosition": { "x": 0, "y": 120 },
+        "speaker": "5134",
+        "portrait": "buge cry",
+        "text": "...",
+        "next": "end",
+        "activateObject": "buge",
+        "scalePortrait": true,
+        "portraitScale": { "x": 0.4, "y": 0.4 }
       },
       {
         "id": "end",
-        "speaker": "Narrator",
-        "portrait": "placeholder",
-        "text": "See to it that it is done."
+        "speaker": "5134",
+        "portrait": "buge cry",
+        "text": "I can’t live here anymore…"
       }
     ]
   }

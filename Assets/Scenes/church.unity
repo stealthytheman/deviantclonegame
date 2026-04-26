@@ -736,7 +736,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3355384171869926782, guid: 64833b5bbb7c9fe418e019251274f092, type: 3}
+  m_Sprite: {fileID: 7748380568857604604, guid: 075542c01f8e0564fb8cb09cf9a6b5f4, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -800,10 +800,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticDialogueManager
   dialogueFileName: churchDialogue.json
   startDialogueId: start
-  completionFlagId: textCompleted
+  completionFlagId: textComplete
+  VN_Text: {fileID: 377659959}
   speakerText: {fileID: 1136955010}
   dialogueText: {fileID: 945671395}
   portraitImage: {fileID: 1873659402}
+  objectsToControl: []
+  roomProgressionManager: {fileID: 1510146201}
 --- !u!1 &945671393
 GameObject:
   m_ObjectHideFlags: 0
@@ -927,7 +930,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -163.19965, y: 0, z: -167.24597, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1404,7 +1407,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomProgressionManager
   defaultProgressionFlags:
-  - textCompleted
+  - textComplete
   flagProgressionEvents: []
   onRoomComplete:
     m_PersistentCalls:
@@ -1443,7 +1446,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -3.02, y: -38.3}
+  m_AnchoredPosition: {x: -3.02, y: 67.2}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1873659402

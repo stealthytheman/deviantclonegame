@@ -527,7 +527,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 761215162782458764, guid: 81b9245b8ef072c46bb1895718debc50, type: 3}
+  m_Sprite: {fileID: -4750159450362406662, guid: dd51524ae7027a3468a547d48e2728b0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1369,6 +1369,8 @@ MonoBehaviour:
   speakerText: {fileID: 1118974997}
   dialogueText: {fileID: 1910543987}
   portraitImage: {fileID: 1577228954}
+  objectsToControl: []
+  roomProgressionManager: {fileID: 0}
 --- !u!4 &2086475577
 Transform:
   m_ObjectHideFlags: 0

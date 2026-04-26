@@ -7,23 +7,6 @@ using TMPro;
 using UnityEngine.InputSystem;
 using System;
 
-/*
-    * DialogueManager.cs
-    * Written by: Luke Baxter (2025)
-    * Written for: Unity 6.1
-    * Date: 2025-05-17
-    * This script was written to provide a modular way to handle dialogue for VN's in Unity.
-    * It loads dialogue data stored in a JSON file from Resources/Dialogue.
-    * ------------------------------------------------
-    * Things to note:*
-    * - Dialogue is displayed using a TextMeshProUGUI component.
-    * - Portraits are loaded from the Resources folder.
-    * - In order to load the dialogue, call LoadDialogue(*jsonFilePath*).
-    * - In order to show the dialogue, call ShowDialogue(*dialogueId*).
-    * IMPORTANT NOTE: THe JSON file must retain the same structure as the DialogueDataWrapper (DialogueEntry) class.
-    *-------------------------------------------------
-
-*/
 public class StaticDialogueManager : MonoBehaviour
 {   
     [System.Serializable]
@@ -34,6 +17,14 @@ public class StaticDialogueManager : MonoBehaviour
         public string portrait;
         public string text;
         public string next;
+        public string activateObject;
+
+        // NEW: portrait control
+        public bool movePortrait;
+        public Vector2 portraitPosition;
+
+        public bool scalePortrait;
+        public Vector2 portraitScale = Vector2.one;
     }
 
     [System.Serializable]
@@ -42,13 +33,15 @@ public class StaticDialogueManager : MonoBehaviour
         public DialogueEntry[] dialogue;
     }
 
-    [Tooltip("JSON file name (or resource name) located in Resources/Dialogue.")]
+    [System.Serializable]
+    public class NamedObject
+    {
+        public string id;
+        public GameObject obj;
+    }
+
     public string dialogueFileName;
-
-    [Tooltip("Dialogue entry ID to start from on scene begin.")]
     public string startDialogueId;
-
-    [Tooltip("Optional progression flag to mark done when dialogue completes.")]
     public string completionFlagId;
 
     public GameObject VN_Text;
@@ -56,7 +49,11 @@ public class StaticDialogueManager : MonoBehaviour
     public TextMeshProUGUI dialogueText;
     public Image portraitImage;
 
-    private RoomProgressionManager roomProgressionManager;
+    public List<NamedObject> objectsToControl;
+
+    private Dictionary<string, GameObject> sceneObjects = new Dictionary<string, GameObject>();
+
+    public RoomProgressionManager roomProgressionManager;
     private Dictionary<string, DialogueEntry> dialogueMap;
     private DialogueEntry currentEntry;
     private string currentDialogueRootId;
@@ -71,19 +68,20 @@ public class StaticDialogueManager : MonoBehaviour
 
     void Start()
     {
+        foreach (var entry in objectsToControl)
+        {
+            if (!sceneObjects.ContainsKey(entry.id))
+                sceneObjects.Add(entry.id, entry.obj);
+        }
+
         if (roomProgressionManager == null)
         {
             roomProgressionManager = FindAnyObjectByType<RoomProgressionManager>();
         }
 
-        if (roomProgressionManager == null)
-        {
-            Debug.LogWarning("StaticDialogueManager could not find RoomProgressionManager in the scene.");
-        }
-        else if (!string.IsNullOrWhiteSpace(completionFlagId))
+        if (roomProgressionManager != null && !string.IsNullOrWhiteSpace(completionFlagId))
         {
             roomProgressionManager.RegisterFlag(completionFlagId);
-            Debug.Log($"Registered dialogue completion flag: {completionFlagId}");
         }
 
         if (!string.IsNullOrWhiteSpace(dialogueFileName))
@@ -98,22 +96,14 @@ public class StaticDialogueManager : MonoBehaviour
 
     void Update()
     {
-        // check for input only if the dialogue is active
-        if (!dialogueActive)
-        {
-            return;
-        }
+        if (!dialogueActive) return;
 
         if (Keyboard.current.anyKey.wasPressedThisFrame || Mouse.current.leftButton.wasPressedThisFrame)
         {
             if (isTyping)
-            {
                 skipTyping = true;
-            }
             else
-            {
                 OnNext();
-            }
         }
     }
 
@@ -121,9 +111,10 @@ public class StaticDialogueManager : MonoBehaviour
     {
         string resourceName = Path.GetFileNameWithoutExtension(filename);
         TextAsset jsonAsset = Resources.Load<TextAsset>("Dialogue/" + resourceName);
+
         if (jsonAsset == null)
         {
-            Debug.LogError($"Dialogue JSON not found in Resources/Dialogue: {resourceName}");
+            Debug.LogError($"Dialogue JSON not found: {resourceName}");
             return;
         }
 
@@ -138,10 +129,7 @@ public class StaticDialogueManager : MonoBehaviour
 
     public void ShowDialogue(string id)
     {
-        if (!dialogueMap.ContainsKey(id))
-        {
-            return;
-        }
+        if (!dialogueMap.ContainsKey(id)) return;
 
         bool isStartingNewDialogue = !dialogueActive || string.IsNullOrWhiteSpace(currentDialogueRootId);
         if (isStartingNewDialogue)
@@ -150,11 +138,20 @@ public class StaticDialogueManager : MonoBehaviour
         }
 
         dialogueActive = true;
-
         currentEntry = dialogueMap[id];
+
+        // Activate objects
+        if (!string.IsNullOrEmpty(currentEntry.activateObject))
+        {
+            if (sceneObjects.TryGetValue(currentEntry.activateObject, out GameObject obj))
+            {
+                StartCoroutine(FadeInObject(obj));
+            }
+        }
+
         if (speakerText != null)
         {
-            speakerText.transform.parent.gameObject.SetActive(true); // show the text
+            speakerText.transform.parent.gameObject.SetActive(true);
             speakerText.text = currentEntry.speaker;
         }
 
@@ -164,6 +161,22 @@ public class StaticDialogueManager : MonoBehaviour
         }
 
         LoadPortrait(currentEntry.portrait);
+
+        // MOVE portrait
+        if (currentEntry.movePortrait)
+        {
+            StartCoroutine(MovePortrait(currentEntry.portraitPosition));
+        }
+
+        // SCALE portrait
+        if (currentEntry.scalePortrait && portraitImage != null)
+        {
+            portraitImage.rectTransform.localScale = new Vector3(
+                currentEntry.portraitScale.x,
+                currentEntry.portraitScale.y,
+                1f
+            );
+        }
 
         if (typingCoroutine != null)
         {
@@ -188,7 +201,7 @@ public class StaticDialogueManager : MonoBehaviour
             }
 
             dialogueText.text += c;
-            yield return new WaitForSeconds(0.08f); // typing speed
+            yield return new WaitForSeconds(0.08f);
         }
 
         isTyping = false;
@@ -208,25 +221,19 @@ public class StaticDialogueManager : MonoBehaviour
 
     private void CompleteDialogue()
     {
+        Debug.Log("dialogue completed");
         dialogueActive = false;
         HideDialogueUI();
-
-        if (roomProgressionManager == null)
-        {
-            roomProgressionManager = FindAnyObjectByType<RoomProgressionManager>();
-        }
 
         if (roomProgressionManager != null && !string.IsNullOrWhiteSpace(completionFlagId))
         {
             roomProgressionManager.MarkFlagDone(completionFlagId);
-            Debug.Log($"Dialogue completed and marked flag done: {completionFlagId}");
-        }
-        else if (!string.IsNullOrWhiteSpace(completionFlagId))
-        {
-            Debug.LogWarning($"Dialogue completion flag '{completionFlagId}' could not be marked because RoomProgressionManager is missing.");
         }
 
-        string completedId = !string.IsNullOrWhiteSpace(currentDialogueRootId) ? currentDialogueRootId : (currentEntry != null ? currentEntry.id : string.Empty);
+        string completedId = !string.IsNullOrWhiteSpace(currentDialogueRootId) 
+            ? currentDialogueRootId 
+            : (currentEntry != null ? currentEntry.id : string.Empty);
+
         DialogueComplete?.Invoke(completedId);
     }
 
@@ -237,12 +244,8 @@ public class StaticDialogueManager : MonoBehaviour
 
     void LoadPortrait(string portraitName)
     {
-        if (portraitImage == null || string.IsNullOrEmpty(portraitName))
-        {
-            return;
-        }
+        if (portraitImage == null) return;
 
-        // If there is no portrait declared in the JSON, hide the image
         if (string.IsNullOrEmpty(portraitName))
         {
             StartCoroutine(FadePortrait(null));
@@ -250,15 +253,10 @@ public class StaticDialogueManager : MonoBehaviour
         }
 
         Sprite sprite = Resources.Load<Sprite>("Portraits/" + portraitName);
-        if(sprite == null)
-        {
-            Debug.LogError("Portrait not found: " + portraitName);
-        }
 
         StartCoroutine(FadePortrait(sprite));
     }
 
-    // call this method from anywhere where the dialogue algorithm should be summoned
     public void StartDialogue(string id)
     {
         ShowDialogue(id);
@@ -268,9 +266,9 @@ public class StaticDialogueManager : MonoBehaviour
     {
         if (portraitImage == null) yield break;
 
-        // fade out
         float elapsed = 0f;
         Color color = portraitImage.color;
+
         while (elapsed < fadeDuration)
         {
             elapsed += Time.deltaTime;
@@ -279,10 +277,9 @@ public class StaticDialogueManager : MonoBehaviour
             yield return null;
         }
 
-        // switch sprite
         portraitImage.sprite = newSprite;
+        portraitImage.SetNativeSize();
 
-        // fade in
         elapsed = 0f;
         while (elapsed < fadeDuration)
         {
@@ -292,9 +289,45 @@ public class StaticDialogueManager : MonoBehaviour
             yield return null;
         }
 
-        // ensure alpha is 1 at the end
         color.a = 1f;
         portraitImage.color = color;
     }
-}
 
+    IEnumerator FadeInObject(GameObject obj, float duration = 0.5f)
+    {
+        obj.SetActive(true);
+
+        CanvasGroup cg = obj.GetComponent<CanvasGroup>();
+        if (cg == null)
+            cg = obj.AddComponent<CanvasGroup>();
+
+        float t = 0f;
+        cg.alpha = 0f;
+
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            cg.alpha = Mathf.SmoothStep(0f, 1f, t / duration);
+            yield return null;
+        }
+
+        cg.alpha = 1f;
+    }
+
+    IEnumerator MovePortrait(Vector2 target, float duration = 0.3f)
+    {
+        RectTransform rt = portraitImage.rectTransform;
+        Vector2 start = rt.anchoredPosition;
+
+        float t = 0f;
+
+        while (t < duration)
+        {
+            t += Time.deltaTime;
+            rt.anchoredPosition = Vector2.Lerp(start, target, t / duration);
+            yield return null;
+        }
+
+        rt.anchoredPosition = target;
+    }
+}

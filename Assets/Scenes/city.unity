@@ -895,6 +895,8 @@ MonoBehaviour:
   speakerText: {fileID: 791491393}
   dialogueText: {fileID: 488654248}
   portraitImage: {fileID: 857233275}
+  objectsToControl: []
+  roomProgressionManager: {fileID: 0}
 --- !u!4 &626566115
 Transform:
   m_ObjectHideFlags: 0
@@ -2020,7 +2022,7 @@ MonoBehaviour:
   tooltipRectTransform: {fileID: 1244788485}
   tooltipText: {fileID: 2026961491}
   mousePosition: {x: 0, y: 0}
-  offset: {x: 100, y: -50}
+  offset: {x: 150, y: -60}
   children: []
 --- !u!114 &1244788482
 MonoBehaviour:
